@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import emailjs from "emailjs-com";
-import { saveAs } from "file-saver";
+import { RESUME_URL } from "@/lib/resume";
 import { Separator } from "@/components/ui/separator";
 
 const socialLinks = [
@@ -60,13 +60,6 @@ const Contact = () => {
       ...formData,
       [e.target.name]: e.target.value,
     });
-  };
-
-  const handleDownloadCV = () => {
-    const pdfUrl =
-
-    "https://drive.google.com/uc?export=download&id=119PfjBlUqMjfzVJ_-K1LfA-GSAOQwxnY";
-    saveAs(pdfUrl, "ShanmugaKamalesh.pdf");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -311,12 +304,14 @@ const Contact = () => {
                 or build? Send me a message and I'll reply within 24 hours.
               </p>
               <Button
-                onClick={handleDownloadCV}
+                asChild
                 size="lg"
                 className="w-full font-semibold text-white bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300"
               >
-                <Download className="mr-2 h-5 w-5" />
-                Download Resume
+                <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+                  <Download className="mr-2 h-5 w-5" />
+                  Download Resume
+                </a>
               </Button>
             </Card>
           </motion.div>
