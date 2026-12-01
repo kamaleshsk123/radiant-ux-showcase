@@ -3,24 +3,17 @@ import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TypedText } from "@/components/TypedText";
-import { saveAs } from "file-saver";
+import { RESUME_URL } from "@/lib/resume";
 import { Link } from "react-router-dom";
 
 const Home = () => {
   const heroRef = useRef<HTMLDivElement>(null);
-
-  const handleDownloadCV = () => {
-    const pdfUrl =
-      "https://drive.google.com/uc?export=download&id=119PfjBlUqMjfzVJ_-K1LfA-GSAOQwxnY";
-    saveAs(pdfUrl, "ShanmugaKamalesh.pdf");
-  };
 
   return (
     <section
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 scroll-mt-16"
     >
-
       <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -74,8 +67,8 @@ const Home = () => {
             className="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto"
           >
             I design and build clean, easy-to-use web apps, from Figma to
-            production-ready Angular. Dashboards, SaaS products and web apps
-            for startups and growing teams.
+            production-ready Angular. Dashboards, SaaS products and web apps for
+            startups and growing teams.
           </motion.p>
 
           <motion.div
@@ -93,13 +86,15 @@ const Home = () => {
                 <Link to="/projects">View my work</Link>
               </Button>
               <Button
-                onClick={handleDownloadCV}
+                asChild
                 variant="outline"
                 size="lg"
                 className="px-8 py-3 rounded-full font-semibold hover:bg-primary hover:text-primary-foreground transition-all duration-300"
               >
-                <Download className="mr-2 h-5 w-5" />
-                Download CV
+                <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+                  <Download className="mr-2 h-5 w-5" />
+                  Download CV
+                </a>
               </Button>
             </div>
 
